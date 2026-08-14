@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "id": "local.test.sevens-twos-tens-cards",
+  "slug": "sevens-twos-and-tens-cards",
+  "name": "Sevens, Twos & Tens — Card Data",
+  "version": "1.0.0",
+  "type": "game-pack",
+  "entry": {},
+  "assets": [
+    "data/cardSchema.json",
+    "assets/cards/sevens-twos-and-tens.cards.json"
+  ],
+  "compatibility": { "engine": ">=0.1 <1.0" },
+  "capabilities": { "version": "1", "allowed": [] },
+  "license": "MIT",
+  "tags": ["cards", "test-fixture"]
+}

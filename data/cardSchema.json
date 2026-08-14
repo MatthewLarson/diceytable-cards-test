@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "breakingVersion": 1,
+  "name": "Sevens, Twos & Tens",
+  "source": {
+    "kind": "static",
+    "cardsPath": "assets/cards/sevens-twos-and-tens.cards.json"
+  },
+  "fields": [
+    {
+      "key": "id",
+      "type": "text",
+      "label": "Id"
+    },
+    {
+      "key": "name",
+      "type": "text",
+      "label": "Name"
+    },
+    {
+      "key": "rank",
+      "type": "select",
+      "label": "Rank",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "J",
+        "Q",
+        "K",
+        "A"
+      ]
+    },
+    {
+      "key": "suit",
+      "type": "select",
+      "label": "Suit",
+      "options": [
+        "Clubs",
+        "Diamonds",
+        "Hearts",
+        "Spades"
+      ]
+    },
+    {
+      "key": "value",
+      "type": "number",
+      "label": "Value"
+    },
+    {
+      "key": "power",
+      "type": "select",
+      "label": "Power",
+      "options": [
+        "None",
+        "Reset",
+        "Lower",
+        "Burn"
+      ]
+    }
+  ],
+  "roles": {
+    "key": "id",
+    "title": "name",
+    "group": "suit"
+  },
+  "filters": [
+    {
+      "fieldKey": "suit",
+      "control": "enum-chips",
+      "label": "Suit"
+    },
+    {
+      "fieldKey": "rank",
+      "control": "enum-multi",
+      "label": "Rank"
+    },
+    {
+      "fieldKey": "value",
+      "control": "range",
+      "label": "Value"
+    }
+  ],
+  "columns": [
+    {
+      "fieldKey": "name",
+      "header": "Card"
+    },
+    {
+      "fieldKey": "rank",
+      "header": "Rank",
+      "align": "center",
+      "width": "64px"
+    },
+    {
+      "fieldKey": "suit",
+      "header": "Suit"
+    },
+    {
+      "fieldKey": "value",
+      "header": "Value",
+      "align": "right",
+      "width": "64px"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "deck",
+      "name": "Deck",
+      "keyCard": true
+    }
+  ],
+  "formats": [
+    {
+      "id": "standard",
+      "name": "Standard 52",
+      "partitions": [
+        {
+          "partitionId": "deck",
+          "min": 52,
+          "max": 52
+        }
+      ],
+      "totalSize": 52,
+      "maxCopies": 1
+    }
+  ],
+  "stats": [
+    {
+      "kind": "histogram",
+      "fieldKey": "value",
+      "label": "Value spread"
+    },
+    {
+      "kind": "breakdown",
+      "fieldKey": "suit",
+      "label": "Suits"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "reset",
+      "name": "Reset (2s)",
+      "match": [
+        {
+          "fieldKey": "power",
+          "op": "equals",
+          "value": "Reset"
+        }
+      ],
+      "regions": [
+        {
+          "id": "rank",
+          "label": "Rank",
+          "rect": {
+            "x": 0.06,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "rank"
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 9,
+            "color": "#101418",
+            "align": "left"
+          }
+        },
+        {
+          "id": "suit",
+          "label": "Suit",
+          "rect": {
+            "x": 0.72,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "suit"
+          },
+          "style": {
+            "sizePct": 6,
+            "color": "#4a5560",
+            "align": "right"
+          }
+        },
+        {
+          "id": "power",
+          "label": "Power",
+          "rect": {
+            "x": 0.12,
+            "y": 0.42,
+            "w": 0.76,
+            "h": 0.16
+          },
+          "binding": {
+            "kind": "static",
+            "text": "RESET"
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 8,
+            "color": "#b3452b",
+            "align": "center"
+          }
+        },
+        {
+          "id": "tally",
+          "label": "Tally",
+          "rect": {
+            "x": 0.3,
+            "y": 0.74,
+            "w": 0.4,
+            "h": 0.14
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "value",
+            "live": {
+              "mode": "delta"
+            }
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 8,
+            "color": "#1d6f42",
+            "align": "center"
+          },
+          "visibility": "hidden",
+          "mutation": "seated"
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "name": "Lower (7s)",
+      "match": [
+        {
+          "fieldKey": "power",
+          "op": "equals",
+          "value": "Lower"
+        }
+      ],
+      "regions": [
+        {
+          "id": "rank",
+          "label": "Rank",
+          "rect": {
+            "x": 0.06,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "rank"
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 9,
+            "color": "#101418",
+            "align": "left"
+          }
+        },
+        {
+          "id": "suit",
+          "label": "Suit",
+          "rect": {
+            "x": 0.72,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "suit"
+          },
+          "style": {
+            "sizePct": 6,
+            "color": "#4a5560",
+            "align": "right"
+          }
+        },
+        {
+          "id": "power",
+          "label": "Power",
+          "rect": {
+            "x": 0.12,
+            "y": 0.42,
+            "w": 0.76,
+            "h": 0.16
+          },
+          "binding": {
+            "kind": "static",
+            "text": "PLAY LOWER"
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 8,
+            "color": "#b3452b",
+            "align": "center"
+          }
+        },
+        {
+          "id": "tally",
+          "label": "Tally",
+          "rect": {
+            "x": 0.3,
+            "y": 0.74,
+            "w": 0.4,
+            "h": 0.14
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "value",
+            "live": {
+              "mode": "delta"
+            }
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 8,
+            "color": "#1d6f42",
+            "align": "center"
+          },
+          "visibility": "hidden",
+          "mutation": "seated"
+        }
+      ]
+    },
+    {
+      "id": "burn",
+      "name": "Burn (10s)",
+      "match": [
+        {
+          "fieldKey": "power",
+          "op": "equals",
+          "value": "Burn"
+        }
+      ],
+      "regions": [
+        {
+          "id": "rank",
+          "label": "Rank",
+          "rect": {
+            "x": 0.06,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "rank"
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 9,
+            "color": "#101418",
+            "align": "left"
+          }
+        },
+        {
+          "id": "suit",
+          "label": "Suit",
+          "rect": {
+            "x": 0.72,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "suit"
+          },
+          "style": {
+            "sizePct": 6,
+            "color": "#4a5560",
+            "align": "right"
+          }
+        },
+        {
+          "id": "power",
+          "label": "Power",
+          "rect": {
+            "x": 0.12,
+            "y": 0.42,
+            "w": 0.76,
+            "h": 0.16
+          },
+          "binding": {
+            "kind": "static",
+            "text": "BURN PILE"
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 8,
+            "color": "#b3452b",
+            "align": "center"
+          }
+        },
+        {
+          "id": "tally",
+          "label": "Tally",
+          "rect": {
+            "x": 0.3,
+            "y": 0.74,
+            "w": 0.4,
+            "h": 0.14
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "value",
+            "live": {
+              "mode": "delta"
+            }
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 8,
+            "color": "#1d6f42",
+            "align": "center"
+          },
+          "visibility": "hidden",
+          "mutation": "seated"
+        }
+      ]
+    },
+    {
+      "id": "default",
+      "name": "Default",
+      "regions": [
+        {
+          "id": "rank",
+          "label": "Rank",
+          "rect": {
+            "x": 0.06,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "rank"
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 9,
+            "color": "#101418",
+            "align": "left"
+          }
+        },
+        {
+          "id": "suit",
+          "label": "Suit",
+          "rect": {
+            "x": 0.72,
+            "y": 0.04,
+            "w": 0.22,
+            "h": 0.12
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "suit"
+          },
+          "style": {
+            "sizePct": 6,
+            "color": "#4a5560",
+            "align": "right"
+          }
+        },
+        {
+          "id": "tally",
+          "label": "Tally",
+          "rect": {
+            "x": 0.3,
+            "y": 0.74,
+            "w": 0.4,
+            "h": 0.14
+          },
+          "binding": {
+            "kind": "field",
+            "fieldKey": "value",
+            "live": {
+              "mode": "delta"
+            }
+          },
+          "style": {
+            "weight": "bold",
+            "sizePct": 8,
+            "color": "#1d6f42",
+            "align": "center"
+          },
+          "visibility": "hidden",
+          "mutation": "seated"
+        }
+      ]
+    }
+  ],
+  "counters": [
+    {
+      "id": "marker",
+      "name": "Marker",
+      "label": "M",
+      "color": "#2ea043",
+      "anchor": "bottom-right",
+      "stacking": "number",
+      "visibility": "hidden",
+      "mutation": "seated"
+    }
+  ]
+}
